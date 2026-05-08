@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Master Student | Engineering Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #ec4899;
+            --dark: #0f172a;
+            --card-bg: #ffffff;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar navigation */
+        nav {
+            width: 260px;
+            background: var(--dark);
+            color: white;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        nav h1 { font-size: 1.2rem; color: var(--secondary); margin-bottom: 30px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+        .nav-item { padding: 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: 0.3s; color: #94a3b8; }
+        .nav-item:hover, .nav-item.active { background: #1e293b; color: white; }
+        .nav-item.active { border-left: 4px solid var(--secondary); }
+
+        /* Main Dashboard Area */
+        main { flex: 1; padding: 40px; overflow-y: auto; }
+        .header { margin-bottom: 30px; }
+        .header h2 { margin: 0; color: var(--dark); }
+        .header p { color: #64748b; margin-top: 5px; }
+
+        /* Grid System */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card { background: var(--card-bg); border-radius: 16px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .span-2 { grid-column: span 2; }
+        .full-width { grid-column: span 3; }
+
+        h3 { margin-top: 0; font-size: 1rem; color: var(--primary); display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+
+        /* Task Planner Component */
+        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        input { flex: 1; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; }
+        button.add-btn { background: var(--primary); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; }
+
+        .task-list { max-height: 200px; overflow-y: auto; }
+        .task-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+
+        /* Focus Timer Component */
+        .timer-display { font-size: 3.5rem; font-weight: 800; text-align: center; margin: 20px 0; color: var(--dark); letter-spacing: -2px; }
+        .timer-btns { display: flex; justify-content: center; gap: 12px; }
+        .btn { padding: 10px 25px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-start { background: var(--success); color: white; }
+        .btn-reset { background: #64748b; color: white; }
+
+        /* Subject-Wise Lecture Grid (Auto-Search) */
+        .lecture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .subject-card { 
+            background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 12px; 
+            text-align: center; cursor: pointer; transition: 0.3s; 
+        }
+        .subject-card:hover { transform: translateY(-5px); border-color: var(--primary); background: #f0f9ff; }
+        .subject-card i { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; display: block; }
+        .subject-card span { font-size: 0.85rem; font-weight: 600; }
+
+        /* Progress Bars */
+        .progress-group { margin-bottom: 15px; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+        .progress-bar { background: #e2e8f0; height: 8px; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; transition: width 0.6s ease; }
+
+        /* Mock Test & Material Lists */
+        .action-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .action-item { 
+            background: #f8fafc; padding: 15px; border-radius: 12px; display: flex; 
+            align-items: center; gap: 12px; color: var(--dark); text-decoration: none; font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1><i class="fas fa-graduation-cap"></i> Time Master</h1>
+        <div class="nav-item active"><i class="fas fa-th-large"></i> Dashboard</div>
+        <div class="nav-item"><i class="fas fa-university"></i> My College Time</div>
+        <div class="nav-item"><i class="fas fa-calendar-check"></i> Smart Planner</div>
+        <div class="nav-item"><i class="fas fa-vial"></i> Mock Test System</div>
+        <div class="nav-item"><i class="fas fa-folder"></i> Material Section</div>
+    </nav>
+
+    <main>
+        <div class="header">
+            <h2>Welcome, Student Dashboard</h2>
+            <p>Reducing Mobile Distraction & High Stress through Proper Planning.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <section class="card span-2">
+                <h3><i class="fas fa-tasks"></i> Main Task Planner</h3>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Add Assignment, Study Topic, or Project Manage...">
+                    <button class="add-btn" onclick="addTask()">Add Task</button>
+                </div>
+                <div class="task-list" id="taskList">
+                    </div>
+            </section>
+
+            <section class="card">
+                <h3><i class="fas fa-brain"></i> Focus Timer</h3>
+                <p style="font-size: 0.8rem; color: #64748b; margin-top: -10px;">25min Study + 5min Break</p>
+                <div class="timer-display" id="display">25:00</div>
+                <div class="timer-btns">
+                    <button class="btn btn-start" id="startBtn" onclick="toggleTimer()">Start</button>
+                    <button class="btn btn-reset" onclick="resetTimer()">Reset</button>
+                </div>
+            </section>
+
+            <section class="card span-2">
+                <h3><i class="fab fa-youtube"></i> Subject-Wise Video Lectures</h3>
+                <div class="lecture-grid">
+                    <div class="subject-card" onclick="ytSearch('BEEE basic electrical and electronics engineering full course')">
+                        <i class="fas fa-bolt"></i><span>BEEE</span>
+                    </div>
+                    <div class="subject-card" onclick="ytSearch('Engineering Mechanics university lectures')">
+                        <i class="fas fa-cogs"></i><span>Eng Mechanics</span>
+                    </div>
+                    <div class="subject-card" onclick="ytSearch('Engineering Graphics and Design drawing tutorials')">
+                        <i class="fas fa-pencil-ruler"></i><span>Eng Graphics</span>
+                    </div>
+                    <div class="subject-card" onclick="ytSearch('Engineering Mathematics calculus linear algebra')">
+                        <i class="fas fa-calculator"></i><span>Eng Math</span>
+                    </div>
+                    <div class="subject-card" onclick="ytSearch('Engineering Physics college lectures')">
+                        <i class="fas fa-atom"></i><span>Eng Physics</span>
+                    </div>
+                    <div class="subject-card" onclick="ytSearch('Programming for engineers tutorials')">
+                        <i class="fas fa-code"></i><span>Programming</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3><i class="fas fa-chart-line"></i> Daily Performance</h3>
+                <div class="progress-group">
+                    <div class="progress-info"><span>Math (1 Hr)</span><span>100%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 100%; background: var(--success);"></div></div>
+                </div>
+                <div class="progress-group">
+                    <div class="progress-info"><span>Physics (45 Min)</span><span>45%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 45%; background: var(--warning);"></div></div>
+                </div>
+                <div class="progress-group">
+                    <div class="progress-info"><span>BEEE Progress</span><span>70%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 70%; background: var(--primary);"></div></div>
+                </div>
+            </section>
+
+            <section class="card full-width">
+                <h3><i class="fas fa-layer-group"></i> Study Material & Advanced Features</h3>
+                <div class="action-list">
+                    <div class="action-item"><i class="fas fa-file-pdf" style="color:#ef4444"></i> Important Notes & PDFs</div>
+                    <div class="action-item"><i class="fas fa-clipboard-list" style="color:#10b981"></i> Previous Question Papers</div>
+                    <div class="action-item"><i class="fas fa-stopwatch-20" style="color:#f59e0b"></i> Time-based Mock Test</div>
+                    <div class="action-item"><i class="fas fa-chart-bar" style="color:#6366f1"></i> Instant Result & Analysis</div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        /* 7. YouTube Redirect Logic */
+        function ytSearch(query) {
+            const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+            window.open(url, '_blank');
+        }
+
+        /* 1. Task Planner Logic */
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            if(!input.value) return;
+            const container = document.getElementById('taskList');
+            const div = document.createElement('div');
+            div.className = 'task-item';
+            div.innerHTML = `<input type="checkbox"> <span>${input.value}</span>`;
+            container.appendChild(div);
+            input.value = "";
+        }
+
+        /* 5. Pomodoro Timer Logic */
+        let time = 1500; // 25 minutes
+        let timer = null;
+
+        function updateDisplay() {
+            let m = Math.floor(time / 60);
+            let s = time % 60;
+            document.getElementById('display').innerText = `${m}:${s < 10 ? '0'+s : s}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('startBtn');
+            if(timer) {
+                clearInterval(timer);
+                timer = null;
+                btn.innerText = "Resume";
+            } else {
+                btn.innerText = "Pause";
+                timer = setInterval(() => {
+                    time--;
+                    updateDisplay();
+                    if(time <= 0) {
+                        clearInterval(timer);
+                        alert("Focus time over! Take a 5 minute break.");
+                        resetTimer();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = null;
+            time = 1500;
+            updateDisplay();
+            document.getElementById('startBtn').innerText = "Start";
+        }
+    </script>
+</body>
+</html>
